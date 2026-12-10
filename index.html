@@ -103,11 +103,11 @@
     minimal: { open: ['Less noise. More signal.', 'One idea. One shift.', 'A better way starts here.'], close: ['Your move.', 'Keep this one close.'] }
   };
   const hooks = {
-    awareness: ['The thing nobody tells you about {topic}.', 'Stop scrolling. This might change how you think about {topic}.', 'We made {topic} for people who are done settling.'],
-    engagement: ['We need to talk about {topic}. Agree or disagree?', 'What if {topic} didn’t have to be this complicated?', 'Be honest: when was the last time you thought about {topic}?'],
-    sales: ['Meet the upgrade your {audience} routine has been waiting for.', 'If {topic} is on your mind, start here.', 'A smarter way to get more from {topic}.'],
-    community: ['A little corner of the internet for people who care about {topic}.', 'If {topic} is your thing, you’re in the right place.', 'Tag the friend who gets why {topic} matters.'],
-    launch: ['It started as a “what if”. Now it’s {topic}.', 'Something new is here. And it’s built for {audience}.', 'The wait is over. Meet your new favorite {topic}.']
+    awareness: ['{topic} — here’s why it deserves your attention.', 'What if {topic} was the start of something better?', 'A fresh take on {topic}. Here’s the part that matters.'],
+    engagement: ['Let’s talk about this: {topic}. What’s your take?', 'Hot take: {topic}. Agree or disagree?', 'What would change if {topic}? Tell us what you think.'],
+    sales: ['A smarter way to think about {topic}. Here’s your next step.', 'If {topic} is on your mind, start here.', 'Meet the idea behind {topic}.'],
+    community: ['For the people who care about this: {topic}.', 'If {topic} speaks to you, you’re in the right place.', 'Let’s build a community around {topic}.'],
+    launch: ['It’s here: {topic}.', 'A new chapter starts with {topic}.', 'The idea is out in the world: {topic}.']
   };
   const platformTips = {
     instagram: 'Lead with a strong first line, keep the visual doing half the talking, and invite saves or shares.',
@@ -123,7 +123,7 @@
   function pick(items, seed) { let hash = 0; for (const char of seed) hash = (hash * 31 + char.charCodeAt(0)) >>> 0; return items[hash % items.length]; }
   function words(text) { return clean(text).split(/\s+/).filter(Boolean); }
   function hashtags(idea, audience) {
-    const stop = new Set(['this','that','with','from','your','have','will','into','about','first','best','more','than','they','them','their','for','and','the','are','you','our','its','new','how','what','who','when','where','make','made','launch','idea']);
+    const stop = new Set(['this','that','with','from','your','have','will','into','about','first','best','more','than','they','them','their','for','and','the','are','you','our','its','new','how','what','who','when','where','make','made','launch','idea','brand','making','everyday','easier','less','wasteful','young','adults','conscious','brand','making','everyday','easier','less','wasteful','young','adults','conscious']);
     const terms = [...words(idea + ' ' + audience).map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(w => w.length > 3 && !stop.has(w))];
     const unique = [...new Set(terms)].slice(0, 4);
     return [...new Set(['#Hypeforge', '#MakeSomeNoise', ...unique.map(w => '#' + w[0].toUpperCase() + w.slice(1)), '#CreativeLaunch'])].slice(0, 7);
@@ -141,7 +141,7 @@
     return Math.min(94, score);
   }
   function buildKit(idea, audience, goal, platform, tone) {
-    const topic = words(idea).slice(0, 7).join(' ').replace(/[.,!?;:]$/, '');
+    const topic = idea.replace(/[.!?;:]+$/, '');
     const people = audience || 'curious people';
     const seed = `${idea}|${audience}|${goal}|${platform}|${tone}`;
     const hook = pick(hooks[goal], seed).replaceAll('{topic}', topic).replaceAll('{audience}', people);
